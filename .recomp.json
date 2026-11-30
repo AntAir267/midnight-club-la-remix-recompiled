@@ -1,0 +1,16 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Midnight Club: L.A. Remix",
+  "system": "PlayStation Portable",
+  "type": "recomp",
+  "original": { "revision": "USA, ULUS10383, version 1.03", "sha256": "ff200d9316d2d242191d4e870daaf535bca96e99a8b3fdcd78668db4286153e6" },
+  "project": "Midnight Club: L.A. Remix: Recompiled",
+  "status": "in-progress",
+  "started": "2026-10-30",
+  "targets": ["Linux", "Steam Deck"],
+  "toolchain": "AntStation",
+  "approach": "Static recompilation of the PSP program to C with the AntStation Toolkit's PSP layer, on its PSP system stand-in and a native Vulkan renderer for the PSP's graphics chip; the translation is made on the player's computer from their own disc image, with the program decrypted by their own PPSSPP",
+  "maintainers": [{ "name": "AntAir267", "link": "https://github.com/AntAir267" }],
+  "help": ["Playing it and reporting bugs", "Testing on other graphics cards"],
+  "notes": "Generally untested: scripted runs play through the menus into free roam on Linux PCs and a Steam Deck; nobody has played it start to finish. Up to six times the PSP's resolution, controller support with Xbox prompts, and optional graphics from Midnight Club 3's methods in the game's own PC SETTINGS page. Multiplayer was left out."
+}

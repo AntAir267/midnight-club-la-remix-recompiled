@@ -1,0 +1,10 @@
+work/
+gen/
+build/
+third_party/
+*.o
+__pycache__/
+*.pyc
+build-rel/
+tools/citylight/x/
+dist/

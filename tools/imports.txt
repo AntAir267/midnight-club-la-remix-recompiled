@@ -1,0 +1,241 @@
+LIB IoFileMgrForUser stub=0x3c4ed0
+42ec03ac sceIoWrite
+54f5fb11 sceIoDevctl
+6a638d83 sceIoRead
+71b19e77 sceIoLseekAsync
+779103a0 sceIoRename
+810c4bc3 sceIoClose
+a0b5a7c2 sceIoReadAsync
+ace946e8 sceIoGetstat
+ff5940b6 sceIoCloseAsync
+109f50bc sceIoOpen
+27eb27b8 sceIoLseek
+35dbd746 sceIoWaitAsyncCB
+89aa9906 sceIoOpenAsync
+3251ea56 sceIoPollAsync
+LIB Kernel_Library stub=0x3c4ea8
+15b6446b sceKernelUnlockLwMutex
+1fc64e09 sceKernelLockLwMutexCB
+b55249d2 sceKernelIsCpuIntrEnable
+092968f4 sceKernelCpuSuspendIntr
+5f10d406 sceKernelCpuResumeIntr
+LIB ModuleMgrForUser stub=0x3c4e80
+2e0911aa sceKernelUnloadModule
+d8b73127 sceKernelGetModuleIdByAddress
+f0a26395 sceKernelGetModuleId
+8f2df740 ?
+d1ff982a sceKernelStopModule
+LIB StdioForUser stub=0x3c4e68
+172d316e sceKernelStdin
+a6bab2e9 sceKernelStdout
+f78ba90a sceKernelStderr
+LIB SysMemUserForUser stub=0x3c4e38
+13a5abef sceKernelPrintf
+f77d77cb sceKernelSetCompilerVersion
+237dbd4f sceKernelAllocPartitionMemory
+9d9a5ba1 sceKernelGetBlockHeadAddr
+b6d61d02 sceKernelFreePartitionMemory
+ebd5c3e6 ?
+LIB ThreadManForUser stub=0x3c4d10
+c07bb470 sceKernelCreateFpl
+d6da4ba1 sceKernelCreateSema
+d979e9bf sceKernelAllocateFpl
+db738f35 sceKernelGetSystemTime
+e81caf8f sceKernelCreateCallback
+ea748e31 sceKernelChangeCurrentThreadAttr
+f475845d sceKernelStartThread
+28b6489c sceKernelDeleteSema
+293b45b8 sceKernelGetThreadId
+369ed59d sceKernelGetSystemTimeLow
+3f53e640 sceKernelSignalSema
+446d8de6 sceKernelCreateThread
+58b1f937 sceKernelPollSema
+60107536 sceKernelDeleteLwMutex
+68da9e36 sceKernelDelayThreadCB
+71bc9871 sceKernelChangeThreadPriority
+809ce29b sceKernelExitDeleteThread
+912354a7 sceKernelRotateThreadReadyQueue
+aa73c935 sceKernelExitThread
+19cff145 sceKernelCreateLwMutex
+ba6b92e2 sceKernelSysClock2USec
+349d6d6c sceKernelCheckCallback
+383f7bcc sceKernelTerminateDeleteThread
+6d212bac sceKernelWaitSemaCB
+82826f70 sceKernelSleepThreadCB
+840e8133 sceKernelWaitThreadEndCB
+9944f31f sceKernelSuspendThread
+ceadeb47 sceKernelDelayThread
+278c0df5 sceKernelWaitThreadEnd
+27e22ec2 sceKernelResumeDispatchThread
+3ad58b8c sceKernelSuspendDispatchThread
+4e3a1105 sceKernelWaitSema
+9fa03cd3 sceKernelDeleteThread
+1fb15a32 sceKernelSetEventFlag
+ef9e4c70 sceKernelDeleteEventFlag
+402fcf22 sceKernelWaitEventFlag
+55c20a00 sceKernelCreateEventFlag
+LIB UtilsForUser stub=0x3c4cf0
+71ec4271 sceKernelLibcGettimeofday
+79d1c3fa sceKernelDcacheWritebackAll
+91e4f6a7 sceKernelLibcClock
+27cc57f0 sceKernelLibcTime
+LIB sceSuspendForUser stub=0x3c4cd8
+090ccb3f sceKernelPowerTick
+a14f40b2 sceKernelVolatileMemTryLock
+a569e425 sceKernelVolatileMemUnlock
+LIB sceCtrl stub=0x3c4cb8
+1f4011e6 sceCtrlSetSamplingMode
+1f803938 sceCtrlReadBufferPositive
+3a622550 sceCtrlPeekBufferPositive
+6a2774f3 sceCtrlSetSamplingCycle
+LIB sceDisplay stub=0x3c4c80
+0e20f177 sceDisplaySetMode
+289d82fe sceDisplaySetFrameBuf
+36cdfade sceDisplayWaitVblank
+4d4e10ec sceDisplayIsVblank
+773dd3a3 sceDisplayGetCurrentHcount
+984c27e7 sceDisplayWaitVblankStart
+eeda2e54 sceDisplayGetFrameBuf
+LIB sceGe_user stub=0x3c4c50
+05db22ce sceGeUnsetCallback
+1f6752ad sceGeEdramGetSize
+a4fc06a4 sceGeSetCallback
+ab49e76a sceGeListEnQueue
+b287bd61 sceGeDrawSync
+e47e40e4 sceGeEdramGetAddr
+LIB sceRtc stub=0x3c4c48
+cf561893 sceRtcGetWin32FileTime
+LIB sceUmdUser stub=0x3c4c18
+6b4a146c sceUmdGetDriveStat
+8ef08fce sceUmdWaitDriveStat
+aee7404d sceUmdRegisterUMDCallBack
+bd2bde07 sceUmdUnRegisterUMDCallBack
+c6183d47 sceUmdActivate
+4a9e5e29 sceUmdWaitDriveStatCB
+LIB sceUtility stub=0x3c4ba0
+2a2b3de0 sceUtilityLoadModule
+2ad8e239 sceUtilityMsgDialogInitStart
+4b85c861 sceUtilityOskUpdate
+50c4cd57 sceUtilitySavedataInitStart
+67af3428 sceUtilityMsgDialogShutdownStart
+8874dbe0 sceUtilitySavedataGetStatus
+95fc253b sceUtilityMsgDialogUpdate
+9790b33c sceUtilitySavedataShutdownStart
+9a1c91d7 sceUtilityMsgDialogGetStatus
+a5da2406 sceUtilityGetSystemParamInt
+d4b95ffb sceUtilitySavedataUpdate
+e49bfe92 sceUtilityUnloadModule
+3dfaeba9 sceUtilityOskShutdownStart
+f3f76017 sceUtilityOskGetStatus
+f6269b82 sceUtilityOskInitStart
+LIB sceNet stub=0x3c4b78
+0bf0a3ae sceNetGetLocalEtherAddr
+281928a9 sceNetTerm
+39af39a6 sceNetInit
+89360950 sceNetEtherNtostr
+d27961c9 sceNetEtherStrton
+LIB sceNetAdhoc stub=0x3c4b48
+6f92741b sceNetAdhocPdpCreate
+7f27bb5e sceNetAdhocPdpDelete
+a62c6f57 sceNetAdhocTerm
+abed3790 sceNetAdhocPdpSend
+dfe53e03 sceNetAdhocPdpRecv
+e1d621d7 sceNetAdhocInit
+LIB sceNetAdhocctl stub=0x3c4b18
+0ad043ed sceNetAdhocctlConnect
+20b317a0 sceNetAdhocctlAddHandler
+34401d65 sceNetAdhocctlDisconnect
+6402490b sceNetAdhocctlDelHandler
+9d689e13 sceNetAdhocctlTerm
+e26f226e sceNetAdhocctlInit
+LIB sceWlanDrv stub=0x3c4b10
+d7763699 sceWlanGetSwitchState
+LIB scePower stub=0x3c4b00
+04b7766e scePowerRegisterCallback
+ebd177d6 ?
+LIB sceImpose stub=0x3c4af8
+36aa6e91 sceImposeSetLanguageMode
+LIB InterruptManager stub=0x3c4ae0
+ca04a2b9 sceKernelRegisterSubIntrHandler
+d61e6961 sceKernelReleaseSubIntrHandler
+fb8e22ec sceKernelEnableSubIntr
+LIB LoadExecForUser stub=0x3c4ad0
+05572a5f sceKernelExitGame
+4ac57943 sceKernelRegisterExitCallback
+LIB sceAudio stub=0x3c4a68
+43196845 sceAudioOutput2Release
+01562ba3 sceAudioOutput2Reserve
+2d53f36e sceAudioOutput2OutputBlocking
+63f2889c sceAudioOutput2ChangeLength
+136caf51 sceAudioOutputBlocking
+13f592bc sceAudioOutputPannedBlocking
+5ec81c55 sceAudioChReserve
+6fc46853 sceAudioChRelease
+95fd0c2d sceAudioChangeChannelConfig
+b011922f sceAudioGetChannelRestLength
+b7e1d8e7 sceAudioChangeChannelVolume
+cb2e439e sceAudioSetChannelDataLen
+e2d56b2d sceAudioOutputPanned
+LIB sceSasCore stub=0x3c4998
+019b25eb ?
+07f58c24 ?
+267a6dd2 ?
+2c8e6ab3 ?
+33d4ab37 ?
+42778a9f ?
+440ca7d8 ?
+50a14dfc ?
+5f9529f6 ?
+68a46b95 ?
+74ae582a ?
+76f01aca ?
+787d04d5 ?
+99944089 ?
+9ec3676a ?
+a0cf2fa4 ?
+a3589d81 ?
+ad84d37f ?
+b7660a23 ?
+bd11b7c2 ?
+cbcd4f79 ?
+d1e0a01e ?
+d5a229c9 ?
+e175ef66 ?
+e855bf76 ?
+f983b186 ?
+LIB sceAtrac3plus stub=0x3c4948
+31668baa sceAtracGetChannel
+5d268707 sceAtracGetStreamDataInfo
+61eb33f5 sceAtracReleaseAtracID
+6a8c3cd5 sceAtracDecodeData
+7a20e7af sceAtracSetDataAndGetID
+7db31251 sceAtracAddStreamData
+868120b5 sceAtracSetLoopNum
+9ae849a7 sceAtracGetRemainFrame
+a554a158 sceAtracGetBitrate
+b3b5d042 sceAtracGetOutputChannel
+LIB sceMpeg stub=0x3c4888
+0e3c2e9d sceMpegAvcDecode
+13407f13 sceMpegRingbufferDestruct
+167afd9e sceMpegInitAu
+21ff80e4 sceMpegQueryStreamOffset
+37295ed8 sceMpegRingbufferConstruct
+42560f23 sceMpegRegistStream
+591a4aa2 sceMpegUnRegistStream
+606a4649 sceMpegDelete
+611e9e11 sceMpegQueryStreamSize
+682a619b sceMpegInit
+707b7629 sceMpegFlushAllStream
+740fccd1 sceMpegAvcDecodeStop
+800c44df sceMpegAtracDecode
+874624d6 sceMpegFinish
+a780cf7e sceMpegMallocAvcEsBuf
+b240a59e sceMpegRingbufferPut
+b5f6dc87 sceMpegRingbufferAvailableSize
+c132e22f sceMpegQueryMemSize
+ceb870b1 sceMpegFreeAvcEsBuf
+d7a29f46 sceMpegRingbufferQueryMemSize
+d8c5f121 sceMpegCreate
+e1ce83a7 sceMpegGetAtracAu
+f8dcb679 sceMpegQueryAtracEsSize
+fe246728 sceMpegGetAvcAu

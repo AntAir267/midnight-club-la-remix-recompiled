@@ -1,0 +1,17 @@
+# LA mist strips: our own placement (MC3 has no LA), laid along MC2's LA blocks, whose grid Remix's LA shares [verified: CITY-STUDY.md].
+# Outlines from MC2's block models (bounding boxes); the strips follow the open, low ground in them.
+# x0 z0 x1 z1 base_y half_width   # source block
+1083 -245 1083 155 -18 35          # l_industrial_riverpiece_01x: river channel, floor about -20
+1083 155 1083 530 -18 35           # riverpiece_02x
+1080 530 870 740 -18 35            # riverpiece_03x
+870 740 730 740 -18 35             # riverpiece_04x
+730 740 385 516 -18 35             # riverpiece_05x
+385 516 80 516 -18 35              # riverpiece_06x
+80 516 -80 667 -18 35              # riverpiece_07x
+-80 667 -80 947 -18 35             # riverpiece_08x
+-80 947 -80 1237 -18 35            # riverpiece_09x
+-850 -1340 -850 -700 -14 60        # l_santamonica_blk_02x..04x: the shore, about -16
+-1900 385 -1250 385 0 50           # l_lax: between terminals north and south
+-360 -413 -360 255 -5 30           # l_i10_fwy_02x: freeway below street level, about -7
+700 700 980 700 0 100              # l_industrial_blk_01x: around the steam vents
+1175 -50 1330 470 0 70             # l_industrial_blk_17x..20x
