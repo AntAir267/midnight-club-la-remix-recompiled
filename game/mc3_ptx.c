@@ -20,7 +20,7 @@ typedef struct {
 static const PtxValues KIND[KINDS] = {
     [GLASS] = {32, 35, 2.0f, 1.2f, {1.8f, 1.5f, 0.0f}, {0.0f, 1.2f, 0.0f}, {1.4f, 1.4f, 4.9f}, {0.2f, 0.2f, 0.2f}, {0.09f, 0.0857f}, 1.0f, -9.8f, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, 16.3725f, 0.14f, 1.0f, 2086.08f, 0.0f, {0.0f, 1.5f, 0.0f}, 0.0f, 131.46f, {1, 1, 1, 0, 1, 0, 0, 0}},
     /* LA's steam vents (l_prop_steam_01x) with MC2's LA steam [MC2: tune/effects/particle_steam_0.ptx]. These never run: f_089929cc only runs the
-       emitters of props being drawn, and a vent has no model [verified: logs, work/t7/20261118-*]. The steam is drawn instead (glow.c, steam_update). */
+       emitters of props being drawn, and a vent has no model [verified: logs of farm runs, 2026-11-18]. The steam is drawn instead (glow.c, steam_update). */
     [STEAM] = {40, 43, 2.757f, 1.0f, {0.0f, 0.0f, 0.0f}, {0.0f, 0.2f, 0.0f}, {0.0f, 0.6f, 0.1f}, {0.2f, 2.2f, 0.3f}, {0.21f, 0.21f}, 6.3f, 1.809f, {0.383f, 0.387f, 0.383f, 0.127f}, {0.359f, 0.359f, 0.359f, 0.0f}, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, {0.0f, 0.1f, 0.0f}, 0.0f, 1.1f, {0, 0, 1, 0, 0, 0, 0, 1}},
     [LEAVES] = {2, 2, 3.0f, 0.0f, {1.5f, 1.5f, 1.5f}, {0.0f, 3.4f, 0.0f}, {5.9f, 1.9f, 5.7f}, {1.0f, 1.0f, 1.0f}, {0.62f, 0.66f}, 1.0f, -11.0f, {0.7f, 0.7f, 0.7f, 1.0f}, {0.7f, 0.7f, 0.7f, 1.0f}, 3.5f, 0.6f, 0.67f, 0.0f, 0.0f, {0.0f, 4.1f, 0.0f}, 0.0f, 80.0f, {1, 1, 1, 0, 1, 1, 0, 0}},
     [SPLINTERS] = {44, 44, 2.0f, 0.0f, {0.0f, 1.4f, 0.0f}, {0.0f, 2.1f, 0.0f}, {3.5f, 1.0f, 3.5f}, {1.0f, 0.0f, 1.0f}, {0.36f, 0.5f}, 5.0f, -9.8f, {0.7f, 0.7f, 0.7f, 1.0f}, {0.7f, 0.7f, 0.7f, 0.0f}, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, {0.0f, 1.2f, 0.0f}, 0.0f, 30.0f, {0, 1, 1, 0, 1, 1, 0, 0}},

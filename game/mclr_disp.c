@@ -341,7 +341,7 @@ static void env_list(CPU *c, u32 ct) {
     qsort(ce, env_n, sizeof *ce, cmp_ce);
     for (u32 i = 0; i < env_n; i++) { WR32(env_buf + i * 8, ce[i].o); WR32(env_buf + i * 8 + 4, ce[i].v); }
 }
-static u32 g_env_mask = 0xfa; static int g_env_traffic = 1;      /* passes 2, 8, 0x10, 0x20 (traffic bodies [verified: frames, work/t7/20261118-160102]), 0x40, 0x80 */
+static u32 g_env_mask = 0xfa; static int g_env_traffic = 1;      /* passes 2, 8, 0x10, 0x20 (traffic bodies [verified: frames of a farm run, 2026-11-18]), 0x40, 0x80 */
 /* Traffic in the second draw. Cars are class 7's list (see env_cars_show); a traffic car's draw f_08b1c3cc decides in pass 1
    whether the game's camera sees it, keeping the answer at +0x19c (1 hidden), and registers its glows and lights there and in pass 4 [verified: reading].
    The second draw skips passes 1 and 4, and for its length shows the cars it can see, leaving the player's car out; each car's flag is put back after. */

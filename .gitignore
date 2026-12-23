@@ -2,6 +2,10 @@ work/
 gen/
 build/
 third_party/
+# (the line below keeps the farm sync's --delete off a worker's own FFmpeg builds: the tracked submodule
+# third_party/antstation makes rsync go into third_party/, where the line above alone protects nothing; not third_party/*,
+# which would also keep files the toolkit has removed)
+third_party/ffmpeg-*
 *.o
 __pycache__/
 *.pyc

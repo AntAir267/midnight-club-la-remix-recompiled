@@ -12,5 +12,6 @@ third_party/antstation (`git submodule update --init`); this repo holds Midnight
    game's translated code: never publish it.
 3. `build/mclr` runs it. DESIGN.md lists the test options and the checks.
 
-The player download: tools/release/linux.sh OUT_DIR, with Zig 0.17.0, a static SDL3 (sdl3-rel), standalone Python 3.14
-(python-standalone), appimagetool and its runtime in third_party/release; tools/release/apptest.sh checks the player's path.
+The player download: tools/release/linux.sh OUT_DIR, with AntTools' release kit (the newest anttools-relkit-N beside this checkout,
+or ANT_RELKIT: Zig 0.17.0, a static SDL3, standalone Python 3.14, the FFmpeg source, appimagetool and its runtime). It builds
+with reproducible paths (/build and /kit), strips what it ships and leaves out Python bytecode, which the player's computer makes.

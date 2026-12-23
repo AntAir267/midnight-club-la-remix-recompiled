@@ -409,7 +409,7 @@ void vk_scene_pass(const float *mist, int nmist) {
            byte, 0xFF is one step, so each volume adds or takes away one 8-bit step: 1/255, and pass B doubles it, at most 32/255 = 0.125 where all 16
            cones meet. [likely: the signed ops' arithmetic isn't documented anywhere we found, and emulators run them as plain add and subtract;
            the sign that lights rather than saturates is the one Xbox footage shows.] 1/16 a cone washed the lit area to white [verified: T7 frames,
-           work/t7/20261118-112730]; footage at night shows the road only lightly lit [YouTube w29C_M2gK6M, San Diego], and 0.005 matched it by eye
+           a farm run, 2026-11-18]; footage at night shows the road only lightly lit [YouTube w29C_M2gK6M, San Diego], and 0.005 matched it by eye
            before this reading. Test aid: MCLR_HL_SHARE overrides. */
         static float share = -1.f;
         if (share < 0) { const char *e = getenv("MCLR_HL_SHARE"); share = e ? (float)atof(e) : 1.f / 255.f; }

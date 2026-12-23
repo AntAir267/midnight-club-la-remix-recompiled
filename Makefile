@@ -1,5 +1,5 @@
 # Midnight Club: L.A. Remix native, built on the AntStation Toolkit's PSP layer, pinned as the submodule third_party/antstation
-# (v0.6.2). Midnight Club's own parts: game/ (hooks, its renderer passes, settings rows, test aids, MC3 features) and config/
+# (v0.13.0). Midnight Club's own parts: game/ (hooks, its renderer passes, settings rows, test aids, MC3 features) and config/
 # (translator patches and hooks). Moving to a newer toolkit is moving the pin, then running the checks again. The ELF is the
 # player's own copy (never in git).
 BIN   = mclr
@@ -17,3 +17,8 @@ $(O)/citylight.bin: $(CITYLIGHT)
 	@mkdir -p $(O)
 	cp $< $@
 $(O)/game/citylight.o: $(O)/citylight.bin
+
+# the objects the download's libruntime.a holds (tools/release/linux.sh): the toolkit's runtime with its shared and AntTools
+# parts, and game/; the player's computer links them with the game it translates
+shipped-objs:
+	@echo $(RT_OBJ) $(GAME_OBJ)
