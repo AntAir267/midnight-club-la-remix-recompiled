@@ -100,7 +100,7 @@ size. The farm sync once wanted to delete a worker's release FFmpeg (third_party
 `third_party/ffmpeg-*` line in .gitignore kept it, and the farm tool was fixed after.
 Released: 0.1.1-alpha from 760a00a, 130,378,232 bytes, sha256 8906d2852f9f2fa62af96192f9e14fb9a9c42a5a32688887e58fe46434fd5946
 [verified: farm run 20261222-221926-181: apptest PASS on an RTX 4070, vk_names.py all 50 functions in loader 1.2, AntTools'
-clean test PASS]. Not tested: the Deck, and the release file on an AMD card. Public source at 94b7a6f, with AntStation's public
+clean test PASS]. Not tested: the Deck, and the release file on an AMD card. Public source at 9d93061, with AntStation's public
 v0.13.0 (23ff07a) as the submodule; 0.1.0-alpha's page now points to 0.1.1-alpha. The launcher entry was replaced with it.
 
 **Paused 2026-11-30 (the maintainer).** Nothing running; everything committed and pushed (private main, public
