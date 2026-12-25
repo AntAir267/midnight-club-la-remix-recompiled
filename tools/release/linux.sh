@@ -47,7 +47,8 @@ tar -C "$PYS/lib" --exclude=test --exclude=idlelib --exclude=tkinter --exclude=t
     --exclude=pydoc_data --exclude='config-3.14-*' --exclude='site-packages/*' --exclude='_tkinter.*' \
     --exclude=__pycache__ --exclude='*.pyc' \
     --exclude='_dbm.*' -cf - python3.14 | tar -C "$B/python/lib" -xf -
-cp $AS/psp/tools/mipsc.py $AS/psp/tools/pspelf.py $AS/psp/tools/nid_names.txt $AS/psp/tools/install.py "$B/tools/"
+cp $AS/psp/tools/mipsc.py $AS/psp/tools/pspelf.py $AS/psp/tools/nid_names.txt "$B/tools/"
+cp tools/release/install.py "$B/tools/"      # (AntStation's own, ahead of its v0.16.0: once the pin has it, take it from there)
 mkdir -p "$B/config"; cp config/*.py config/*.txt "$B/config/"
 
 echo "== the launcher"

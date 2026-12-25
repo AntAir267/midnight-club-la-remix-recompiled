@@ -7,7 +7,7 @@ in third_party/ffmpeg-rel. The runtime and translator are the AntStation Toolkit
 third_party/antstation (`git submodule update --init`); this repo holds Midnight Club's own parts: game/ and config/.
 
 1. Put your disc image in ~/.local/share/mclr-native/disc/ and your decrypted program at
-   ~/.local/share/mclr-native/elf/EBOOT.elf (third_party/antstation/psp/tools/install.py does both).
+   ~/.local/share/mclr-native/elf/EBOOT.elf (tools/release/install.py does both).
 2. `make` translates it into gen/ and builds build/mclr; `make install` adds it to the applications menu. gen/ holds the
    game's translated code: never publish it.
 3. `build/mclr` runs it. DESIGN.md lists the test options and the checks.

@@ -88,6 +88,20 @@ The aids (runtime/dbg.c; each costs one test of a global when unset):
 
 ## Progress
 
+2026-12-24, 0.1.2-alpha (the maintainer: all three fixes; released during the pause, which then goes on). From 1072e8d, still on AntStation v0.13.0 (the
+PSP runtime is unchanged since):
+- Set-up: the installer of 0.1.0-alpha and 0.1.1-alpha removed USERDIR/disc/game.iso before linking the chosen image, so with disc/ a link to
+  the player's own folder it could delete the image they picked, and a different game.iso already there was replaced.
+  tools/release/install.py is AntStation's fixed one, ahead of its v0.16.0 (its own tests: 40 of 40; 5 fail on the old one).
+- Launcher: it becomes the game (execv). It used to start it in the background and end, and a sandbox that ends with its first
+  process ended the game too.
+- Launcher: a disc image is found by its size under any name, in the game's own disc/ too; install.py checks its hash once and keeps
+  it as disc/game.iso as well (a hard link).
+Released: 130,378,232 bytes, sha256 eb2de14330d4e3f93f0b20de671adc7652d36b6733f20f97e3cd15f12026d490 [verified: farm run 20261224-183546-478: the
+drive on an RTX 4070; tools/release/launchertest.sh 5 of 5, and on 0.1.1-alpha the three of them run there fail; AntTools' clean
+test, whose second start now also checks that the game played to its end]. The release file was set up and driven on an AMD PC too,
+62.054 mph. Not tested: the Deck.
+
 2026-12-22/23, 0.1.1-alpha (the maintainer). AntStation v0.12.0, then v0.13.0 (rebuild only; runtime/vk13.h fetches the Vulkan 1.3
 functions, so the game starts with a 1.2 loader such as Ubuntu 20.04's; game/vk_glow.h and vk_scene.h get it through
 psp/runtime/vk_game.h). quickdrive --fresh PASS on an AMD farm PC and on NVIDIA with --vk-validate (0 VUIDs), 62.054 mph, 8 of 8
@@ -103,15 +117,23 @@ Released: 0.1.1-alpha from 760a00a, 130,378,232 bytes, sha256 8906d2852f9f2fa62a
 clean test PASS]. Not tested: the Deck, and the release file on an AMD card. Public source at 9d93061, with AntStation's public
 v0.13.0 (23ff07a) as the submodule; 0.1.0-alpha's page now points to 0.1.1-alpha. The launcher entry was replaced with it.
 
-**Paused 2026-11-30 (the maintainer).** Nothing running; everything committed and pushed (private main, public
-midnight-club-la-remix-recompiled at 466f137, release v0.1.0-alpha). Resume, in order (step 1's toolkit move done 2026-12-22):
-1. Move to the newest AntStation (v0.7.0 or later; `git -C third_party/antstation fetch --tags && git checkout <tag>`, then
-   `git submodule update --init --recursive`, since its Vulkan setup moves onto AntTools), run tools/quickdrive.sh on the farm (AMD and
-   NVIDIA with --vk-validate), and move the export onto AntTools v0.2.1+ (its --scrub drops machine lines, so the extra filter in
-   tools/export_public.sh can go).
-2. the maintainer's play-test (laptop and Deck) and anything it turns up; the MC3 options stay off by default until he has played them.
-3. recomp.fyi: .recomp.json is in the public repo; whether the listing is submitted is for the maintainer to say.
-Public updates: tools/export_public.sh, then commit and push in work/public/mclr-native (see the 2026-11-30 PUBLIC note below).
+**Paused 2026-12-24 (the maintainer: all the PSP games).** Nothing running; everything committed and pushed. Public: source, tag and
+release v0.1.2-alpha. No new work until the maintainer asks. Resume, in order:
+1. Move to the newest AntStation (now on v0.13.0): `git -C third_party/antstation fetch --tags && git checkout <tag>`, then
+   `git submodule update --init --recursive`; tools/quickdrive.sh on the farm (AMD, and NVIDIA with --vk-validate).
+2. When the pin reaches v0.16.0: take install.py from the toolkit again (tools/release/linux.sh) and drop tools/release/install.py.
+3. Test the release file on the Deck (tools/release/decktest.sh, from dist/): not done since 0.1.0-alpha.
+4. the maintainer's play-test (laptop and Deck) and anything it turns up; nobody has played the game start to finish. The MC3 options stay off
+   by default until he has played them.
+5. Speed: compare our draw merging and GE thread with amarqs182/mclar's batching (one draw over several transforms and textures,
+   reused small meshes, shared framebuffer reads for rain); credit its author for anything borrowed. Its figures are its own, on a
+   much weaker machine, so measure first. What belongs in the PSP layer goes to AntStation.
+6. Features seen elsewhere: true 16:10 and wider with a corrected HUD, presets for the hardware on first run, save backups and
+   bringing in PPSSPP saves.
+7. recomp.fyi: .recomp.json is in the public repo; whether the listing is submitted is for the maintainer to say.
+8. work/wt (an old clean checkout) is unused: ask before removing it.
+Public updates: tools/export_public.sh, then commit and push in work/public/mclr-native (its pre-push hook stops the first push
+and prints the diff to read; see the 2026-11-30 PUBLIC note below).
 
 
 2026-11-30, PUBLIC (the maintainer's yes): github.com/AntAir267/midnight-club-la-remix-recompiled, one fresh-history commit

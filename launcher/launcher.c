@@ -4,8 +4,9 @@
    Midnight Club's config/) and installer (tools/install.py) on a Python of their own, a C compiler (Zig), and the runtime built ahead of
    time (lib/: libruntime.a, SDL3, a small FFmpeg; include/). The first time it runs it asks for the player's
    disc image and checks it, gets the decrypted program through the player's PPSSPP (install.py), translates
-   that to C, compiles it and links it with the runtime (bin/mclr). After that it starts the game at once,
-   until a new download (another VERSION) builds it again.
+   that to C, compiles it and links it with the runtime (bin/mclr). After that it becomes the game at once
+   (execv: one process, so a sandbox or Steam sees the game end when the game ends), until a new download
+   (another VERSION) builds it again.
 
    Bundle: <launcher's folder>/../lib/mclr-recompiled (or MCLR_BUNDLE). User folder: the game's own,
    ~/.local/share/mclr-native (MCLR_USER for another).
@@ -13,12 +14,15 @@
    Without a window (--setup-from <iso> [--elf <dump>] [--no-launch]) it does the same in the terminal: for
    tests and for those who prefer it. --setup shows the setup again. */
 #include <SDL3/SDL.h>
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #define EXE ""
 #define TARGET "x86_64-linux-gnu.2.31"
 #define PYTHON "python/bin/python3.14"
+#define DISC_SIZE 938213376             /* the supported image's size: how one is found under any name (install.py checks its hash) */
 
 static char bundle[1024], user[1024];
 static char version[128], release[32];
@@ -413,7 +417,8 @@ static int built(void)
     return ok && exists(g) && exists(im) && game_installed();
 }
 
-static void launch_game(int argc, char **argv)
+/* Becomes the game. Only comes back when the game can't be started. */
+static int launch_game(int argc, char **argv)
 {
     char g[1024], log[1024];
     path(g, sizeof g, user, "bin/mclr");
@@ -427,32 +432,54 @@ static void launch_game(int argc, char **argv)
         if (SDL_strcmp(argv[i], "--setup"))
             args[k++] = argv[i];
     args[k] = NULL;
-    SDL_PropertiesID pr = SDL_CreateProperties();
-    SDL_SetPointerProperty(pr, SDL_PROP_PROCESS_CREATE_ARGS_POINTER, (void *)args);
-    SDL_SetBooleanProperty(pr, SDL_PROP_PROCESS_CREATE_BACKGROUND_BOOLEAN, true);
-    SDL_Process *p = SDL_CreateProcessWithProperties(pr);
-    SDL_DestroyProperties(pr);
-    if (p)
-        SDL_DestroyProcess(p);
+    SDL_Quit();                         /* (the window goes first) */
+    execv(g, (char *const *)args);
+    const char *why = strerror(errno);
+    say("Could not start the game", why);
+    SDL_Log("could not start %s: %s", g, why);
+    if (!headless)
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Could not start the game", why, NULL);
+    return 1;
 }
 
-/* where a disc image is often found */
+/* the supported disc image under any name, by its size: in the game's own disc folder, or where one is often found */
 typedef struct { char *out; size_t n; int found; } FindCopy;
 
 static SDL_EnumerationResult find_copy_cb(void *ud, const char *dir, const char *name)
 {
     FindCopy *f = ud;
     size_t k = SDL_strlen(name);
-    if (k > 4 && !SDL_strcasecmp(name + k - 4, ".iso") && SDL_strcasestr(name, "midnight") && SDL_strcasestr(name, "remix")) {
-        SDL_snprintf(f->out, f->n, "%s%s", dir, name);
+    char p[1024];
+    SDL_PathInfo i;
+    if (k > 4 && !SDL_strcasecmp(name + k - 4, ".iso") && SDL_snprintf(p, sizeof p, "%s%s", dir, name) < (int)sizeof p
+        && SDL_GetPathInfo(p, &i) && i.type == SDL_PATHTYPE_FILE && i.size == DISC_SIZE) {
+        SDL_strlcpy(f->out, p, f->n);
         f->found = 1;
         return SDL_ENUM_SUCCESS;
     }
     return SDL_ENUM_CONTINUE;
 }
 
+static int find_in(const char *dir, char *out, size_t n)
+{
+    FindCopy f = {out, n, 0};
+    if (exists(dir))
+        SDL_EnumerateDirectory(dir, find_copy_cb, &f);
+    return f.found;
+}
+
+/* the disc image already in the game's folder, whatever it is called */
+static int own_disc(char *out, size_t n)
+{
+    char d[1024];
+    path(d, sizeof d, user, "disc");
+    return find_in(d, out, n);
+}
+
 static int detect(char *out, size_t n)
 {
+    if (own_disc(out, n))
+        return 1;
     const char *home = SDL_getenv("HOME");
     if (!home)
         return 0;
@@ -460,10 +487,7 @@ static int detect(char *out, size_t n)
     for (int i = 0; places[i]; i++) {
         char d[1024];
         SDL_snprintf(d, sizeof d, "%s/%s", home, places[i]);
-        FindCopy f = {out, n, 0};
-        if (exists(d))
-            SDL_EnumerateDirectory(d, find_copy_cb, &f);
-        if (f.found)
+        if (find_in(d, out, n))
             return 1;
     }
     return 0;
@@ -732,14 +756,10 @@ int main(int argc, char **argv)
             SDL_Log("setup failed: %s: %s", status, detail);
             return 1;
         }
-        if (!no_launch)
-            launch_game(1, argv);
-        return 0;
+        return no_launch ? 0 : launch_game(1, argv);
     }
-    if (!force && built()) {
-        launch_game(argc, argv);
-        return 0;
-    }
+    if (!force && built())
+        return launch_game(argc, argv);
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
         SDL_Log("SDL: %s", SDL_GetError());
         return 1;
@@ -749,12 +769,14 @@ int main(int argc, char **argv)
     ren = SDL_CreateRenderer(win, NULL);
     SDL_SetRenderVSync(ren, 1);
     have_found = detect(found, sizeof found);
-    if (!have_found && game_installed() && !force) {   /* (files there already: just build) */
-        page = P_WORK;
-        start(setup_task);
+    char elf[1024];
+    path(elf, sizeof elf, user, "elf/EBOOT.elf");
+    if (!force && (game_installed() || (exists(elf) && own_disc(source, sizeof source)))) {
+        page = P_WORK;                  /* the files are there already: just build (an image under another name is checked, */
+        start(setup_task);              /* once: install.py then keeps it as disc/game.iso too, a hard link) */
     }
     int quit = 0;
-    /* MCLR_LAUNCHER_SHOT=FILE saves each page it shows as FILE-<page>.bmp and quits on the first */
+    /* MCLR_LAUNCHER_SHOT=FILE saves each page it shows as FILE-<page>.bmp and quits on the first that waits for the player */
     const char *shot = SDL_getenv("MCLR_LAUNCHER_SHOT");
     int shot_page = -1, page_frames = 0;
     while (!quit) {
@@ -808,10 +830,9 @@ int main(int argc, char **argv)
                 int b = buttons[act];
                 if (b == B_QUIT)
                     quit = 1;
-                else if (b == B_PLAY) {
-                    launch_game(argc, argv);
-                    quit = 1;
-                } else
+                else if (b == B_PLAY)
+                    return launch_game(argc, argv);
+                else
                     press(b);
             }
         }
@@ -840,7 +861,7 @@ int main(int argc, char **argv)
                     SDL_SaveBMP(sf, f);
                     SDL_DestroySurface(sf);
                 }
-                quit = 1;
+                quit = page != P_WORK;
             }
         }
     }
